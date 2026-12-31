@@ -35,7 +35,7 @@ export function FinaleScene({ onGift }: FinaleSceneProps) {
               alt="Ayna and daddy leaning close together by the waterfront at night"
               sizes="(max-width: 480px) 30vw, 176px"
             />
-            <figcaption>More nights like this with you, Jellybee. ?</figcaption>
+            <figcaption>Wish to take pics like these with you in real, Jellybee.</figcaption>
           </figure>
         </div>
 
