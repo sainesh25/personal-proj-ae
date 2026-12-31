@@ -3,7 +3,7 @@ export const SITE_TITLE = "Our Little Universe | For Ayna";
 export const OPENING_LINES = [
   "Hi, Baby Ayna. Daddy made you a little New Year surprise.",
   "Something that brings us a little closer, even when we're miles apart.",
-  "Come on in, dummy. This little sky is yours.",
+  "Come on in, dummy. I made this little sky for you.",
 ] as const;
 
 export const WISHLIST_MESSAGES = [
