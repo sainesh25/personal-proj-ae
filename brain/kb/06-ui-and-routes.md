@@ -54,3 +54,7 @@ Evidence:
 - app/globals.css
 - temp/contrast-all before/after-scrim JSON
 - temp/scrim-check.mjs output
+
+## One-viewport chapters
+
+The stage host measures its usable area and scales an oversized chapter to fit. This also runs when a chapter's content changes, including the gift question and photo reveal. The letter places the piglets and keepsake together above the copy on phones, and alongside the copy in wide, short viewports.

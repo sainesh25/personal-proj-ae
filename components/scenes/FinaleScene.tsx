@@ -25,33 +25,37 @@ export function FinaleScene({ onGift }: FinaleSceneProps) {
           </h2>
         </div>
 
-        <div className="reveal" style={delay(520)}>
-          <Piglets />
+        <div className="finale-art">
+          <div className="reveal" style={delay(520)}>
+            <Piglets />
+          </div>
+          <figure className="keepsake">
+            <Image
+              src={ourNight}
+              alt="Ayna and daddy leaning close together by the waterfront at night"
+              sizes="(max-width: 480px) 30vw, 176px"
+            />
+            <figcaption>More nights like this with you, Jellybee. ?</figcaption>
+          </figure>
         </div>
 
-        <div className="finale-letter">
-          {FINALE_LETTER.map((line, index) => (
-            <p key={line} className="reveal" style={delay(letterStart + index * letterStep)}>
-              {line}
-            </p>
-          ))}
+        <div className="finale-copy">
+          <div className="finale-letter">
+            {FINALE_LETTER.map((line, index) => (
+              <p key={line} className="reveal" style={delay(letterStart + index * letterStep)}>
+                {line}
+              </p>
+            ))}
+          </div>
+
+          <p
+            className="finale-signature reveal"
+            style={delay(letterStart + FINALE_LETTER.length * letterStep)}
+          >
+            With all my love, Your Daddy
+          </p>
         </div>
 
-        <p
-          className="finale-signature reveal"
-          style={delay(letterStart + FINALE_LETTER.length * letterStep)}
-        >
-          With all my love, Your Daddy
-        </p>
-
-        <figure className="keepsake">
-          <Image
-            src={ourNight}
-            alt="Ayna and daddy leaning close together by the waterfront at night"
-            sizes="(max-width: 480px) 60vw, 230px"
-          />
-          <figcaption>More nights like this with you, Jellybee. ?</figcaption>
-        </figure>
 
       </div>
       <button type="button" className="btn btn--primary" onClick={onGift}>

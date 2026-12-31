@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ConfettiLayer } from "@/components/ConfettiLayer";
 import { UniverseCanvas } from "@/components/UniverseCanvas";
 import { CelebrationScene } from "@/components/scenes/CelebrationScene";
@@ -62,6 +62,7 @@ export function Experience() {
   const countdown = useCountdown();
 
   const stageHostRef = useRef<HTMLDivElement | null>(null);
+  const stageContentRef = useRef<HTMLDivElement>(null);
   const previousStageRef = useRef<number>(STAGE_OPENING);
   const midnightHandledRef = useRef(false);
 
@@ -119,6 +120,31 @@ export function Experience() {
       goToStage(STAGE_CELEBRATION);
     }
   }, [countdown?.isMidnight, goToStage, stage]);
+
+  useLayoutEffect(() => {
+    const host = stageHostRef.current;
+    const content = stageContentRef.current;
+    if (!host || !content) return;
+
+    const fitChapter = () => {
+      const styles = getComputedStyle(host);
+      const width = host.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+      const height = host.clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+      content.style.setProperty("--stage-height", `${Math.max(1, height)}px`);
+      const scale = Math.min(
+        1,
+        Math.max(1, width) / Math.max(1, content.scrollWidth),
+        Math.max(1, height) / Math.max(1, content.offsetHeight),
+      );
+      content.style.setProperty("--stage-scale", String(scale));
+    };
+
+    fitChapter();
+    const observer = new ResizeObserver(fitChapter);
+    observer.observe(host);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [stage]);
 
   // Hand focus to the new scene so keyboard and screen reader users stay in sync.
   useEffect(() => {
@@ -220,7 +246,7 @@ export function Experience() {
         role="region"
         aria-label={STAGE_LABELS[stage]}
       >
-        {scene}
+        <div ref={stageContentRef} className="stage-content">{scene}</div>
       </div>
 
       {entered ? (

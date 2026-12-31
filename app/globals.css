@@ -180,32 +180,26 @@ button {
   padding: clamp(4.5rem, 9vh, 6.5rem) clamp(1.1rem, 4vw, 3rem) clamp(5rem, 10vh, 6.5rem);
 }
 
+.stage-content {
+  width: 100%;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  transform: scale(var(--stage-scale, 1));
+}
+
 /* ----------------------------------------------------------------- scenes */
 
 .scene {
   width: min(46rem, 100%);
-  max-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(0.85rem, 2vh, 1.35rem);
   text-align: center;
-  overflow-y: auto;
-  overscroll-behavior: contain;
   padding: 0.35rem 0.25rem;
   border-radius: var(--radius-lg);
   background: var(--plum-panel);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 196, 216, 0.35) transparent;
-}
-
-.scene::-webkit-scrollbar {
-  width: 6px;
-}
-
-.scene::-webkit-scrollbar-thumb {
-  background: rgba(255, 196, 216, 0.32);
-  border-radius: 999px;
 }
 
 .scene--wide {
@@ -247,7 +241,7 @@ button {
 }
 
 .scene--hero {
-  min-height: 100%;
+  min-height: var(--stage-height, 60svh);
   justify-content: flex-end;
   padding-bottom: clamp(0.5rem, 2vh, 1.5rem);
   /* Fade the plum backdrop above the copy to reveal 2027. */
@@ -1050,12 +1044,7 @@ p.quote,
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
-  max-height: 100%;
   width: min(46rem, 100%);
-}
-
-.finale-screen > .scene {
-  min-height: 0;
 }
 
 .finale-screen > .btn {
@@ -1232,5 +1221,71 @@ p.quote,
 @media (prefers-reduced-motion: reduce) {
   .gift-hearts {
     display: none;
+  }
+}
+
+.finale-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 3vw, 1.25rem);
+  width: 100%;
+}
+
+.finale-art .piglet-frame {
+  width: clamp(5.5rem, 35vw, 12rem);
+  max-height: 18svh;
+}
+
+.finale-art .keepsake {
+  width: clamp(5.5rem, 29vw, 11rem);
+  margin: 0;
+  padding: 0.35rem;
+}
+
+.finale-art .keepsake img {
+  max-height: 20svh;
+  object-fit: contain;
+}
+
+.finale-art .keepsake figcaption {
+  font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+}
+
+.finale-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+}
+
+@media (min-width: 620px) and (max-height: 780px) {
+  .scene--finale {
+    display: grid;
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    align-items: center;
+  }
+
+  .finale-title-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .finale-art {
+    flex-direction: column;
+  }
+
+  .finale-copy {
+    grid-column: 2;
+  }
+}
+
+@media (max-height: 580px) {
+  .stage-host,
+  .experience[data-entered="true"] .stage-host {
+    padding-top: 2.5rem;
+    padding-bottom: max(3rem, calc(env(safe-area-inset-bottom) + 3rem));
+  }
+
+  .scene {
+    gap: 0.45rem;
   }
 }
