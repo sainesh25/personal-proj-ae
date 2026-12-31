@@ -1,2 +1,7 @@
 .kenmark-studio/artifacts/
 /temp/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
