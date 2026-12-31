@@ -20,7 +20,7 @@ export const FINALE_LETTER = [
   "No matter what this year brings, I hope we keep laughing, growing, loving, and choosing each other.",
   "Angry Piggo, tiny 2027 deal? When daddy gets on your nerves, give me one warning oink before the angry face. I'll cut down on my nonsense... a little. 🐷",
   "I hope to see you achieve everything you ever wanted, I'll always be with you no matter what.",
-  "I love you a lottt dumbo",
+  "I love you a lottt dumbo, be more naughtyyy",
 ] as const;
 
 export const HERO_MESSAGES = {
